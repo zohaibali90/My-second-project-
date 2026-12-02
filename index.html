@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zohaib Smart Dashboard</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body { background:#0f172a; color:white; padding:20px; transition:0.3s; }
+body.light { background:#f1f5f9; color:#0f172a; }
+.container { max-width:800px; margin:auto; }
+h1 { text-align:center; margin-bottom:10px; color:#38bdf8; }
+.card { background:#1e293b; padding:20px; border-radius:15px; margin:15px 0; }
+body.light .card { background:white; box-shadow:0 0 10px #ccc; }
+button { background:#38bdf8; color:white; border:none; padding:10px 15px; border-radius:8px; cursor:pointer; margin:5px; font-weight:bold; }
+button:hover { background:#0284c7; }
+input { padding:10px; border-radius:8px; border:none; width:70%; margin:5px 0; }
+.calc input { width:100%; font-size:24px; text-align:right; }
+.calc-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px; }
+.calc-grid button { font-size:18px; padding:15px; }
+li { background:#334155; padding:10px; margin:5px 0; border-radius:8px; display:flex; justify-content:space-between; }
+body.light li { background:#e2e8f0; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🚀 Zohaib Smart Dashboard</h1>
+<p style="text-align:center">IT Student - University of Swat | Mingora</p>
+<button onclick="toggleMode()" style="width:100%">🌙 Dark / Light Mode Toggle</button>
+
+<div class="card">
+<h2>⏰ Live Clock</h2>
+<h1 id="clock">00:00:00</h1>
+<p id="date"></p>
+</div>
+
+<div class="card calc">
+<h2>🧮 Calculator</h2>
+<input id="calcDisplay" readonly placeholder="0">
+<div class="calc-grid">
+<button onclick="press('7')">7</button><button onclick="press('8')">8</button><button onclick="press('9')">9</button><button onclick="press('/')">/</button>
+<button onclick="press('4')">4</button><button onclick="press('5')">5</button><button onclick="press('6')">6</button><button onclick="press('*')">x</button>
+<button onclick="press('1')">1</button><button onclick="press('2')">2</button><button onclick="press('3')">3</button><button onclick="press('-')">-</button>
+<button onclick="press('0')">0</button><button onclick="press('.')">.</button><button onclick="calc()">=</button><button onclick="press('+')">+</button>
+<button onclick="clearCalc()" style="grid-column:span 4; background:red">Clear</button>
+</div>
+</div>
+
+<div class="card">
+<h2>📝 To-Do List</h2>
+<input id="todoInput" placeholder="Aaj kya karna hai?">
+<button onclick="addTodo()">Add</button>
+<ul id="todoList"></ul>
+</div>
+
+<div class="card">
+<h2>🎮 Quiz Game</h2>
+<p id="question">HTML ka full form kya hai?</p>
+<button onclick="answer(true)">Hyper Text Markup Language</button>
+<button onclick="answer(false)">High Text Machine Language</button>
+<p id="quizResult"></p>
+</div>
+</div>
+
+<script>
+function toggleMode(){ document.body.classList.toggle('light'); }
+function updateClock(){
+  let d = new Date();
+  document.getElementById('clock').innerText = d.toLocaleTimeString();
+  document.getElementById('date').innerText = d.toDateString();
+}
+setInterval(updateClock,1000); updateClock();
+
+let display = document.getElementById('calcDisplay');
+function press(v){ display.value += v; }
+function calc(){ try{ display.value = eval(display.value); }catch{ display.value='Error'; } }
+function clearCalc(){ display.value=''; }
+
+function addTodo(){
+  let val = document.getElementById('todoInput').value;
+  if(!val) return;
+  let li = document.createElement('li');
+  li.innerHTML = val + ' <button onclick="this.parentElement.remove()">Delete</button>';
+  document.getElementById('todoList').appendChild(li);
+  document.getElementById('todoInput').value='';
+}
+
+function answer(correct){
+  document.getElementById('quizResult').innerText = correct ? '✅ Correct! Well Done Zohaib!' : '❌ Wrong! Try Again';
+}
+</script>
+</body>
+</html>
